@@ -1,22 +1,22 @@
 [versions]
 #jetbrains
-kotlin = "2.3.10"
+kotlin = "2.1.10"
 kotlin-immutable-collections = "0.4.0"
 #KSP
-kotlinxSerializationJson = "1.10.0"
-ksp = "2.3.6"
+kotlinxSerializationJson = "1.8.0"
+ksp = "2.1.10-1.0.29"
 #Detekt
 detekt = "1.23.8"
 detektCompose = "0.4.28"
 #Androidx
 androidx-customView = "1.2.0"
 androidx-customViewPooling = "1.1.0"
-androidx-lifecycle = "2.10.0"
+androidx-lifecycle = "2.8.7"
 androidx-constraintlayout = "2.2.1"
 androidx-documentfile = "1.1.0"
 androidx-biometricKtx = "1.4.0-alpha02"
 androidx-exifinterface = "1.4.2"
-androidx-coreKtx = "1.18.0"
+androidx-coreKtx = "1.15.0"
 androidx-appcompat = "1.7.1"
 androidx-swiperefreshlayout = "1.2.0"
 #Material
@@ -30,14 +30,14 @@ recyclerviewFastscroller = "5a95285b1f"
 #rtlViewpager
 rtlViewpager = "2.0.2"
 #Compose
-composeActivity = "1.13.0"
+composeActivity = "1.9.3"
 compose = "1.7.6"
 composeMaterial3 = "1.4.0"
 #Glide
 glide = "5.0.5"
 glideCompose = "1.0.0-beta08"
 #Room
-room = "2.8.4"
+room = "2.6.1"
 #ezVcard
 ezVcard = "0.12.2"
 #gson
@@ -45,7 +45,7 @@ gson = "2.13.2"
 #jodaTime
 jodaTime = "2.14.1"
 #Gradle
-gradlePlugins-agp = "9.1.0"
+gradlePlugins-agp = "8.10.1"
 #build
 app-build-compileSDKVersion = "36"
 app-build-targetSDK = "36"
@@ -131,6 +131,7 @@ lifecycle = [
 ]
 [plugins]
 android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 library = { id = "com.android.library", version.ref = "gradlePlugins-agp" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

@@ -29,6 +29,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
+import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.net.toUri
@@ -190,7 +191,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
         installFontInflaterFactory()
         super.onCreate(savedInstanceState)
-        WindowCompat.enableEdgeToEdge(window)
+        enableEdgeToEdge()
         registerBackPressedCallback()
 
         if (!packageName.startsWith("org.fossify.", true)) {
