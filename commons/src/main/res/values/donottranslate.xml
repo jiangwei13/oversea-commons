@@ -246,4 +246,13 @@
         <item>@string/saturday_short</item>
         <item>@string/sunday_short</item>
     </array>
+
+    <!-- 品牌配置：宿主 app 通过 resValue 覆盖 -->
+    <string name="brand_support_email"></string>
+    <string name="brand_privacy_policy_url"></string>
+    <string name="brand_developer_store_url"></string>
+    <string name="brand_github_url"></string>
+    <string name="brand_reddit_url"></string>
+    <string name="brand_telegram_url"></string>
+    <string name="brand_website_url"></string>
 </resources>

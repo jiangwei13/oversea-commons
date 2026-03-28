@@ -204,10 +204,8 @@ class AboutActivity : BaseComposeActivity() {
         val separator = "------------------------------"
         val body = "$appVersion$newline$deviceOS$newline$separator$newline$newline"
 
-        val address = if (packageName.startsWith("org.fossify")) {
+        val address = getString(R.string.brand_support_email).ifEmpty {
             getString(R.string.my_email)
-        } else {
-            getString(R.string.my_fake_email)
         }
 
         val selectorIntent = Intent(ACTION_SENDTO)
@@ -269,23 +267,23 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun onGithubClick() {
-        launchViewIntent("https://github.com/FossifyOrg")
+        val url = getString(R.string.brand_github_url)
+        if (url.isNotEmpty()) launchViewIntent(url)
     }
 
     private fun onRedditClick() {
-        launchViewIntent("https://www.reddit.com/r/Fossify")
+        val url = getString(R.string.brand_reddit_url)
+        if (url.isNotEmpty()) launchViewIntent(url)
     }
 
-
     private fun onTelegramClick() {
-        launchViewIntent("https://t.me/Fossify")
+        val url = getString(R.string.brand_telegram_url)
+        if (url.isNotEmpty()) launchViewIntent(url)
     }
 
     private fun onPrivacyPolicyClick() {
-        val appId = baseConfig.appId.removeSuffix(".debug").removeSuffix(".pro")
-            .removePrefix("org.fossify.")
-        val url = "https://www.fossify.org/policy/$appId"
-        launchViewIntent(url)
+        val url = getString(R.string.brand_privacy_policy_url)
+        if (url.isNotEmpty()) launchViewIntent(url)
     }
 
     private fun onLicenseClick() {

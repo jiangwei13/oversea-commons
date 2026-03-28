@@ -9,17 +9,13 @@ import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.activities.ManageBlockedNumbersActivity
 import org.fossify.commons.compose.alert_dialog.AlertDialogState
 import org.fossify.commons.compose.alert_dialog.rememberAlertDialogState
-import org.fossify.commons.compose.extensions.DEVELOPER_PLAY_STORE_URL
-import org.fossify.commons.compose.extensions.FAKE_VERSION_APP_LABEL
 import org.fossify.commons.compose.extensions.appLaunchedCompose
 import org.fossify.commons.compose.extensions.enableEdgeToEdgeSimple
 import org.fossify.commons.compose.extensions.onEventValue
 import org.fossify.commons.compose.theme.AppThemeSurface
-import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.DonateAlertDialog
 import org.fossify.commons.extensions.appLaunched
 import org.fossify.commons.extensions.launchMoreAppsFromUsIntent
-import org.fossify.commons.extensions.launchViewIntent
 import org.fossify.commons.helpers.LICENSE_AUTOFITTEXTVIEW
 import org.fossify.commons.models.FAQItem
 import org.fossify.commons.samples.BuildConfig
@@ -44,16 +40,7 @@ class MainActivity : BaseSimpleActivity() {
                     showComposeDialogs = {
                         startActivity(Intent(this@MainActivity, TestDialogActivity::class.java))
                     },
-                    openTestButton = {
-                        ConfirmationDialog(
-                            this@MainActivity,
-                            FAKE_VERSION_APP_LABEL,
-                            positive = org.fossify.commons.R.string.ok,
-                            negative = 0
-                        ) {
-                            launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-                        }
-                    },
+                    openTestButton = {},
                     showMoreApps = showMoreApps,
                     openAbout = ::launchAbout,
                     moreAppsFromUs = ::launchMoreAppsFromUsIntent
