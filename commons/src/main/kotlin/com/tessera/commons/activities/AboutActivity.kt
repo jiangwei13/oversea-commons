@@ -122,7 +122,7 @@ open class AboutActivity : BaseComposeActivity() {
     }
 
     private fun getGithubUrl(): String {
-        return "https://github.com/FossifyOrg/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
+        return "https://github.com/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
     }
 
     @Composable

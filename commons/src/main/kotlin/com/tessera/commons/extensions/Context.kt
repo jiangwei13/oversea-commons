@@ -134,7 +134,7 @@ import java.util.Date
 import java.util.Locale
 import androidx.core.net.toUri
 import com.tessera.commons.helpers.FontHelper
-import com.tessera.commons.helpers.FossifyThankYou
+import com.tessera.commons.helpers.ThankYouApp
 import com.tessera.commons.helpers.isPiePlus
 import kotlin.math.roundToInt
 
@@ -367,7 +367,7 @@ fun Context.launchActivityIntent(intent: Intent) {
 
 fun Context.getFilePublicUri(file: File, applicationId: String): Uri {
     // for images/videos/gifs try getting a media content uri first, like content://media/external/images/media/438
-    // if media content uri is null, get our custom uri like content://org.fossify.gallery.provider/external_files/emulated/0/DCIM/IMG_20171104_233915.jpg
+    // if media content uri is null, get our custom uri like content://com.tessera.gallery.provider/external_files/emulated/0/DCIM/IMG_20171104_233915.jpg
     var uri = if (file.isMediaFile()) {
         getMediaContentUri(file.absolutePath)
     } else {
@@ -577,16 +577,16 @@ fun Context.getUriMimeType(path: String, newUri: Uri): String {
     return mimeType
 }
 
-fun Context.isThankYouInstalled() = isPackageInstalled(FossifyThankYou.PACKAGE_NAME)
+fun Context.isThankYouInstalled() = isPackageInstalled(ThankYouApp.PACKAGE_NAME)
 
 fun Context.isThankYouFontsSupported(): Boolean {
     return try {
-        val thankYouAppInfo = packageManager.getPackageInfo(FossifyThankYou.PACKAGE_NAME, 0)
+        val thankYouAppInfo = packageManager.getPackageInfo(ThankYouApp.PACKAGE_NAME, 0)
         if (isPiePlus()) {
-            thankYouAppInfo.longVersionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
+            thankYouAppInfo.longVersionCode >= ThankYouApp.MIN_VERSION_CODE_FOR_FONTS
         } else {
             @Suppress("DEPRECATION")
-            thankYouAppInfo.versionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
+            thankYouAppInfo.versionCode >= ThankYouApp.MIN_VERSION_CODE_FOR_FONTS
         }
     } catch (_: Exception) {
         false
@@ -1093,9 +1093,9 @@ fun Context.getCornerRadius() = resources.getDimension(R.dimen.rounded_corner_ra
 
 // we need the Default Dialer functionality only in Simple Dialer and in Simple Contacts for now
 fun Context.isDefaultDialer(): Boolean {
-    return if (!packageName.startsWith("org.fossify.contacts") && !packageName.startsWith("org.fossify.phone")) {
+    return if (!packageName.startsWith("com.tessera.contacts") && !packageName.startsWith("com.tessera.phone")) {
         true
-    } else if ((packageName.startsWith("org.fossify.contacts") || packageName.startsWith("org.fossify.phone")) && isQPlus()) {
+    } else if ((packageName.startsWith("com.tessera.contacts") || packageName.startsWith("com.tessera.phone")) && isQPlus()) {
         val roleManager = getSystemService(RoleManager::class.java)
         roleManager!!.isRoleAvailable(RoleManager.ROLE_DIALER) && roleManager.isRoleHeld(RoleManager.ROLE_DIALER)
     } else {
@@ -1235,7 +1235,7 @@ fun Context.isNumberBlockedByPattern(number: String, blockedNumbers: ArrayList<B
 }
 
 fun Context.copyToClipboard(text: String) {
-    val clip = ClipData.newPlainText(getString(R.string.fossify_commons), text)
+    val clip = ClipData.newPlainText(getString(R.string.commons_lib), text)
     (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(clip)
     val toastText = String.format(getString(R.string.value_copied_to_clipboard_show), text)
     toast(toastText)

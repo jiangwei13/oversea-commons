@@ -865,7 +865,7 @@ open class CustomizationActivity : BaseSimpleActivity() {
         arrayListOf(
             binding.settingsThemeAndColorsLabel,
             binding.settingsFontLabel,
-            binding.settingsAllFossifyAppsLabel
+            binding.settingsAllAppsLabel
         ).forEach {
             it.setTextColor(primaryColor)
         }
@@ -916,7 +916,7 @@ open class CustomizationActivity : BaseSimpleActivity() {
         binding.applyToAllNote.beVisibleIf(!canAccessGlobalConfig())
         binding.applyToAllHolder.beVisibleIf(showThankYouFeatures)
         binding.applyToAllDivider.root.beVisibleIf(showThankYouFeatures)
-        binding.settingsAllFossifyAppsLabel.beVisibleIf(showThankYouFeatures)
+        binding.settingsAllAppsLabel.beVisibleIf(showThankYouFeatures)
         binding.applyToAllSwitch.isChecked = baseConfig.isGlobalThemeEnabled
         updateApplyToAllColors()
     }

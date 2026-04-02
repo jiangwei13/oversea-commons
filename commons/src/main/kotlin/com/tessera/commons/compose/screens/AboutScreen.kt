@@ -77,7 +77,7 @@ internal fun HelpUsSection(
         if (showDonate) {
             TwoLinerTextItem(
                 click = onDonateClick,
-                text = stringResource(id = R.string.donate_to_fossify),
+                text = stringResource(id = R.string.donate_to_us),
                 icon = R.drawable.ic_donate_outline_vector
             )
         }
@@ -105,7 +105,7 @@ internal fun OtherSection(
         if (showMoreApps) {
             TwoLinerTextItem(
                 click = onMoreAppsClick,
-                text = stringResource(id = R.string.more_fossify_apps),
+                text = stringResource(id = R.string.more_apps),
                 icon = R.drawable.ic_apps_vector
             )
         }

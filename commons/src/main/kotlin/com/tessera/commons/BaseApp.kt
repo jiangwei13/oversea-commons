@@ -5,7 +5,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import com.tessera.commons.extensions.appLockManager
 import com.tessera.commons.extensions.checkUseEnglish
 
-open class FossifyApp : Application() {
+open class BaseApp : Application() {
 
     open val isAppLockFeatureAvailable = false
 

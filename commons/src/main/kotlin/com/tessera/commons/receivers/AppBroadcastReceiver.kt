@@ -6,7 +6,7 @@ import android.content.Intent
 import com.tessera.commons.extensions.syncGlobalConfig
 import com.tessera.commons.helpers.MyContentProvider
 
-class FossifyBroadcastReceiver : BroadcastReceiver() {
+class AppBroadcastReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         if (intent?.action == MyContentProvider.ACTION_GLOBAL_CONFIG_UPDATED) {
             context?.syncGlobalConfig()

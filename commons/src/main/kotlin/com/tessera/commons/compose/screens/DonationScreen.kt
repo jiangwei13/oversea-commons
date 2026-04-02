@@ -19,8 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.tessera.commons.R
-import com.tessera.commons.activities.FossifyCryptoAddresses
-import com.tessera.commons.activities.FossifyDonationPlatforms
+import com.tessera.commons.activities.CryptoAddresses
+import com.tessera.commons.activities.DonationPlatforms
 import com.tessera.commons.compose.lists.SimpleColumnScaffold
 import com.tessera.commons.compose.settings.SettingsGroup
 import com.tessera.commons.compose.settings.SettingsHorizontalDivider
@@ -40,7 +40,7 @@ fun DonationScreen(
     openWebsite: (String) -> Unit,
     copyToClipboard: (String) -> Unit,
 ) {
-    SimpleColumnScaffold(title = stringResource(id = R.string.donate_to_fossify), goBack = goBack) {
+    SimpleColumnScaffold(title = stringResource(id = R.string.donate_to_us), goBack = goBack) {
         DonationPlatforms(
             options = donationOptions,
             copyToClipboard = copyToClipboard,
@@ -157,8 +157,8 @@ fun DonationListItem(
 @Preview
 fun PreviewDonationScreen() {
     DonationScreen(
-        donationOptions = FossifyDonationPlatforms,
-        cryptoAddresses = FossifyCryptoAddresses,
+        donationOptions = DonationPlatforms,
+        cryptoAddresses = CryptoAddresses,
         goBack = {},
         openWebsite = {},
         copyToClipboard = {},

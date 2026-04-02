@@ -605,7 +605,7 @@ fun Activity.openPathIntent(
             setDataAndType(newUri, mimeType)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
-            if (applicationId == "org.fossify.gallery" || applicationId == "org.fossify.gallery.debug") {
+            if (applicationId == "com.tessera.gallery" || applicationId == "com.tessera.gallery.debug") {
                 putExtra(IS_FROM_GALLERY, true)
             }
 
@@ -648,8 +648,8 @@ fun BaseSimpleActivity.launchCallIntent(recipient: String, handle: PhoneAccountH
             }
 
             if (isDefaultDialer()) {
-                val packageName = if (baseConfig.appId.contains(".debug", true)) "org.fossify.phone.debug" else "org.fossify.phone"
-                val className = "org.fossify.phone.activities.DialerActivity"
+                val packageName = if (baseConfig.appId.contains(".debug", true)) "com.tessera.phone.debug" else "com.tessera.phone"
+                val className = "com.tessera.phone.activities.DialerActivity"
                 setClassName(packageName, className)
             }
 
