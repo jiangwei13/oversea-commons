@@ -25,25 +25,25 @@
 
     <application android:supportsRtl="true">
         <activity
-            android:name="com.tessera.commons.activities.ContributorsActivity"
+            android:name="xxv.uiqm.pne.ContributorsActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/contributors"
-            android:parentActivityName="com.tessera.commons.activities.AboutActivity" />
+            android:parentActivityName="xxv.uiqm.pne.AboutActivity" />
 
         <activity
-            android:name="com.tessera.commons.activities.FAQActivity"
+            android:name="xxv.uiqm.pne.FAQActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/frequently_asked_questions"
-            android:parentActivityName="com.tessera.commons.activities.AboutActivity" />
+            android:parentActivityName="xxv.uiqm.pne.AboutActivity" />
 
         <activity
-            android:name="com.tessera.commons.activities.LicenseActivity"
+            android:name="xxv.uiqm.pne.LicenseActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/third_party_licences"
-            android:parentActivityName="com.tessera.commons.activities.AboutActivity" />
+            android:parentActivityName="xxv.uiqm.pne.AboutActivity" />
 
         <activity
             android:name=".activities.ManageBlockedNumbersActivity"

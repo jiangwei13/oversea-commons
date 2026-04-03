@@ -16,7 +16,7 @@ group = "com.tessera"
 version = findProperty("VERSION")?.toString() ?: System.getenv("VERSION") ?: "1.0.0"
 
 android {
-    namespace = "com.tessera.commons"
+    namespace = "xxv.zhsm.qjx"
 
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 

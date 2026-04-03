@@ -27,7 +27,7 @@
         android:layout_toEndOf="@+id/list_item_icon"
         android:padding="@dimen/small_margin">
 
-        <com.tessera.commons.views.MyTextView
+        <xxv.uiqm.pne.vvcwr.rrs.MyTextView
             android:id="@+id/list_item_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -36,7 +36,7 @@
             android:textSize="@dimen/bigger_text_size"
             tools:text="Directory" />
 
-        <com.tessera.commons.views.MyTextView
+        <xxv.uiqm.pne.vvcwr.rrs.MyTextView
             android:id="@+id/list_item_details"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

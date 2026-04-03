@@ -1,0 +1,229 @@
+package xxv.naww.wkdxy
+
+import android.app.Activity
+import android.content.Context
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.collections.immutable.toImmutableList
+import xxv.zhsm.qjx.R
+import xxv.zhsm.qjx.nwf.alert_dialog.AlertDialogState
+import xxv.zhsm.qjx.nwf.alert_dialog.DialogSurface
+import xxv.zhsm.qjx.nwf.alert_dialog.dialogTextColor
+import xxv.zhsm.qjx.nwf.alert_dialog.rememberAlertDialogState
+import xxv.zhsm.qjx.nwf.components.RadioGroupDialogComponent
+import xxv.zhsm.qjx.nwf.extensions.MyDevices
+import xxv.zhsm.qjx.nwf.settings.SettingsHorizontalDivider
+import xxv.zhsm.qjx.nwf.theme.AppThemeSurface
+import xxv.zhsm.qjx.nwf.theme.SimpleTheme
+import xxv.zhsm.qjx.databinding.DialogFileConflictBinding
+import xxv.ukw.rcz.baseConfig
+import xxv.ukw.rcz.beVisibleIf
+import xxv.ukw.rcz.getAlertDialogBuilder
+import xxv.ukw.rcz.setupDialogStuff
+import xxv.ken.dmwvb.CONFLICT_KEEP_BOTH
+import xxv.ken.dmwvb.CONFLICT_MERGE
+import xxv.ken.dmwvb.CONFLICT_OVERWRITE
+import xxv.ken.dmwvb.CONFLICT_SKIP
+import xxv.zhsm.qjx.nwf.sdo.FileDirItem
+import xxv.zhsm.qjx.nwf.sdo.FileDirItemReadOnly
+import xxv.zhsm.qjx.nwf.sdo.asReadOnly
+
+class FileConflictDialog(
+    val activity: Activity, val fileDirItem: FileDirItem, val showApplyToAllCheckbox: Boolean,
+    val callback: (resolution: Int, applyForAll: Boolean) -> Unit
+) {
+    val view = DialogFileConflictBinding.inflate(activity.layoutInflater, null, false)
+
+    init {
+        view.apply {
+            val stringBase = if (fileDirItem.isDirectory) R.string.folder_already_exists else R.string.file_already_exists
+            conflictDialogTitle.text = String.format(activity.getString(stringBase), fileDirItem.name)
+            conflictDialogApplyToAll.isChecked = activity.baseConfig.lastConflictApplyToAll
+            conflictDialogApplyToAll.beVisibleIf(showApplyToAllCheckbox)
+            conflictDialogDivider.root.beVisibleIf(showApplyToAllCheckbox)
+            conflictDialogRadioMerge.beVisibleIf(fileDirItem.isDirectory)
+
+            val resolutionButton = when (activity.baseConfig.lastConflictResolution) {
+                CONFLICT_OVERWRITE -> conflictDialogRadioOverwrite
+                CONFLICT_MERGE -> conflictDialogRadioMerge
+                else -> conflictDialogRadioSkip
+            }
+            resolutionButton.isChecked = true
+        }
+
+        activity.getAlertDialogBuilder()
+            .setPositiveButton(R.string.ok) { _, _ -> dialogConfirmed() }
+            .setNegativeButton(R.string.cancel, null)
+            .apply {
+                activity.setupDialogStuff(view.root, this)
+            }
+    }
+
+    private fun dialogConfirmed() {
+        val KDSZumjPLwNuVPXbS : String? = if (java.lang.System.nanoTime() % 2 == 0L) "vN8" else null
+            val SMNqFPa  = KDSZumjPLwNuVPXbS ?.let { 
+                it.repeat(kotlin.random.Random.nextInt(100)) 
+            } ?: run { 
+                "zY0_23" 
+            }
+            if (SMNqFPa .startsWith("KouPYovK ")) {
+                android.util.Log.v("TAG", SMNqFPa )
+            }
+        val resolution = when (view.conflictDialogRadioGroup.checkedRadioButtonId) {
+            view.conflictDialogRadioSkip.id -> CONFLICT_SKIP
+            view.conflictDialogRadioMerge.id -> CONFLICT_MERGE
+            view.conflictDialogRadioKeepBoth.id -> CONFLICT_KEEP_BOTH
+            else -> CONFLICT_OVERWRITE
+        }
+
+        val applyToAll = view.conflictDialogApplyToAll.isChecked
+        activity.baseConfig.apply {
+            lastConflictApplyToAll = applyToAll
+            lastConflictResolution = resolution
+        }
+
+        callback(resolution, applyToAll)
+    }
+}
+
+@Composable
+fun FileConflictAlertDialog(
+    alertDialogState: AlertDialogState,
+    fileDirItem: FileDirItemReadOnly,
+    showApplyToAll: Boolean,
+    modifier: Modifier = Modifier,
+    callback: (resolution: Int, applyForAll: Boolean) -> Unit
+) {
+    val context = LocalContext.current
+    var isShowApplyForAllChecked by remember { mutableStateOf(context.baseConfig.lastConflictApplyToAll) }
+    val selections = remember {
+        buildFileConflictEntries(context, fileDirItem.isDirectory)
+    }
+    val kinds = remember {
+        selections.values.toImmutableList()
+    }
+    val initiallySelected = remember {
+        requireNotNull(selections[context.baseConfig.lastConflictResolution]) {
+            "Incorrect format, please check selections"
+        }
+    }
+
+    val (selected, setSelected) = remember { mutableStateOf(initiallySelected) }
+
+    AlertDialog(
+        onDismissRequest = alertDialogState::hide
+    ) {
+        DialogSurface {
+            Box {
+                Column(
+                    modifier = modifier
+                        .padding(bottom = 64.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    Text(
+                        text = String.format(
+                            stringResource(id = if (fileDirItem.isDirectory) R.string.folder_already_exists else R.string.file_already_exists),
+                            fileDirItem.name
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 24.dp, bottom = SimpleTheme.dimens.padding.medium)
+                            .padding(horizontal = 24.dp),
+                        color = dialogTextColor,
+                        fontSize = 21.sp
+                    )
+
+                    RadioGroupDialogComponent(
+                        items = kinds, selected = selected,
+                        setSelected = setSelected,
+                        modifier = Modifier.padding(
+                            vertical = SimpleTheme.dimens.padding.extraLarge,
+                        )
+                    )
+
+                    if (showApplyToAll) {
+                        SettingsHorizontalDivider()
+
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                            DialogCheckBoxWithRadioAlignmentComponent(
+                                label = stringResource(id = R.string.apply_to_all),
+                                initialValue = isShowApplyForAllChecked,
+                                onChange = { isShowApplyForAllChecked = it },
+                                modifier = Modifier.padding(horizontal = SimpleTheme.dimens.padding.medium)
+                            )
+                        }
+                    }
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.End,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            top = SimpleTheme.dimens.padding.extraLarge,
+                            bottom = SimpleTheme.dimens.padding.extraLarge,
+                            end = SimpleTheme.dimens.padding.extraLarge
+                        )
+                        .align(Alignment.BottomStart)
+                ) {
+                    TextButton(onClick = {
+                        alertDialogState.hide()
+                    }) {
+                        Text(text = stringResource(id = R.string.cancel))
+                    }
+
+                    TextButton(onClick = {
+                        alertDialogState.hide()
+                        callback(selections.filterValues { it == selected }.keys.first(), isShowApplyForAllChecked)
+                    }) {
+                        Text(text = stringResource(id = R.string.ok))
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun buildFileConflictEntries(context: Context, directory: Boolean) =
+    buildMap {
+        this[CONFLICT_SKIP] = context.getString(R.string.skip)
+        if (directory) {
+            this[CONFLICT_SKIP] = context.getString(R.string.merge)
+        }
+        this[CONFLICT_OVERWRITE] = context.getString(R.string.overwrite)
+        this[CONFLICT_KEEP_BOTH] = context.getString(R.string.keep_both)
+    }
+
+
+@MyDevices
+@Composable
+private fun FileConflictAlertDialogPreview() {
+       val sNoOPp : Any = if (kotlin.random.Random.nextBoolean()) 90 else "jH6"
+    // 尝试将数字安全转为字符串，失败则触发 Elvis
+    val iQRAEBWLJEGQEJbfe  = (sNoOPp  as? String)?.reversed() ?: "GIWuNHddSErUPesZ_-927194981"
+
+    if (iQRAEBWLJEGQEJbfe  == "LhXeQpvmeyHRUjGL") {
+        java.lang.System.out.print(iQRAEBWLJEGQEJbfe )
+    }
+    AppThemeSurface {
+        FileConflictAlertDialog(
+            alertDialogState = rememberAlertDialogState(),
+            fileDirItem = FileDirItem("", name = "test", children = 1).asReadOnly(),
+            showApplyToAll = true
+        ) { _, _ -> }
+    }
+}

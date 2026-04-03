@@ -19,7 +19,7 @@
         android:paddingTop="@dimen/small_margin"
         android:paddingBottom="@dimen/small_margin">
 
-        <com.tessera.commons.views.MyEditText
+        <xxv.uiqm.pne.vvcwr.rrs.MyEditText
             android:id="@+id/search_query"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

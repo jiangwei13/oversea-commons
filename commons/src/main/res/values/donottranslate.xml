@@ -1,5 +1,5 @@
 <resources>
-    <string name="package_name">com.tessera.commons</string>
+    <string name="package_name">xxv.zhsm.qjx</string>
     <string name="pro">Pro</string>
     <string name="commons_lib">Commons</string>
     <string name="progress">%1$s / %2$s</string>
