@@ -478,25 +478,25 @@ enum class NavigationIcon(@StringRes val accessibilityResId: Int) {
 }
 
 val appIconColorStrings = arrayListOf(
-    ".Red",
-    ".Pink",
-    ".Purple",
-    ".Deep_purple",
-    ".Indigo",
-    ".Blue",
-    ".Light_blue",
-    ".Cyan",
-    ".Teal",
-    ".Green",
-    ".Light_green",
-    ".Lime",
-    ".Yellow",
-    ".Amber",
-    ".Orange",
-    ".Deep_orange",
-    ".Brown",
-    ".Blue_grey",
-    ".Grey_black"
+    ".Eta",
+    ".Ksi",
+    ".Rho",
+    ".Sigma",
+    ".Zeta",
+    ".Iota",
+    ".Theta",
+    ".Psi",
+    ".Phi",
+    ".Delta",
+    ".Lambda",
+    ".Gamma",
+    ".Alpha",
+    ".Beta",
+    ".Omega",
+    ".Kappa",
+    ".Mu",
+    ".Nu",
+    ".Pi"
 )
 
 // most app icon colors from md_app_icon_colors with reduced alpha

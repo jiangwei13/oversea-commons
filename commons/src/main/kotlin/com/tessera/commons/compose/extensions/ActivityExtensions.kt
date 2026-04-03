@@ -51,7 +51,7 @@ fun ComponentActivity.appLaunchedCompose(
                 PackageManager.DONT_KILL_APP
             )
 
-            val greenClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity.Green"
+            val greenClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity.Delta"
             packageManager.setComponentEnabledSetting(
                 ComponentName(baseConfig.appId, greenClassName),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
