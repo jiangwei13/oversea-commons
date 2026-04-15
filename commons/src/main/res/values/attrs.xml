@@ -12,6 +12,7 @@
 
     <declare-styleable name="MyFloatingActionButton">
         <attr name="applyWindowInsets" />
+        <attr name="fabImage" format="reference" />
     </declare-styleable>
 
     <declare-styleable name="MyAppBarLayout">
